@@ -14,6 +14,7 @@ const DynamicLink = () => {
     const isTopRankings = path === 'top-ranking' || path === 'top-rankings';
     const isSiblingsRomance = path === 'silblings_romance_2' || path === 'silblings_romance_2/';
     const isGoodsPromotion = path === 'event/2026-good-promotion' || path === 'event/2026-good-promotion/';
+    const isGames = path === 'games' || path.startsWith('games/');
     const appScheme = import.meta.env.VITE_APP_SCHEME || 'dollars';
     const iosAppStoreUrl = "https://apps.apple.com/kr/app/%EA%B0%80%EC%8A%B4%EC%86%8D-3%EC%B2%9C%EC%9B%90-%EB%82%98%EC%99%80-%EA%B0%80%EA%B9%8C%EC%9A%B4-%ED%91%B8%EB%93%9C%ED%8A%B8%EB%9F%AD%EA%B3%BC-%EA%B8%B8%EA%B1%B0%EB%A6%AC-%EC%9D%8C%EC%8B%9D/id1496099467";
     const androidAppStoreUrl = "https://play.google.com/store/apps/details?id=com.zion830.threedollars";
@@ -22,6 +23,8 @@ const DynamicLink = () => {
     const [showDownloadLink, setShowDownloadLink] = useState(false);
     const destination = isBoongVillage
         ? `browser?url=${encodeURIComponent(import.meta.env.VITE_BOONG_VILLAGE_URL)}`
+        : isGames
+        ? `browser?url=${encodeURIComponent(`${import.meta.env.VITE_GAMES_URL}${path.slice('games'.length)}${location.search}`)}`
         : isTopRankings
             ? 'home?tabId=CURATION'
             : isGoodsPromotion
