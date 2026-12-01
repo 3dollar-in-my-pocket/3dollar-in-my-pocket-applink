@@ -33,7 +33,11 @@ const GoodsPromotion = () => (
             <dl className="goods-info">
                 <div>
                     <dt>이벤트 기간</dt>
-                    <dd>11월 30일(월) ~ 12월 13일(일)</dd>
+                    <dd>12월 3일(목) ~ 12월 16일(수)</dd>
+                </div>
+                <div>
+                    <dt>당첨자 발표</dt>
+                    <dd>12월 21일(월)</dd>
                 </div>
             </dl>
         </header>

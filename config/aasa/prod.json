@@ -21,6 +21,30 @@
             "exclude": true
           },
           {
+            "/": "/boong-vilage",
+            "exclude": true
+          },
+          {
+            "/": "/boong-vilage/",
+            "exclude": true
+          },
+          {
+            "/": "/top-ranking",
+            "exclude": true
+          },
+          {
+            "/": "/top-rankings",
+            "exclude": true
+          },
+          {
+            "/": "/games",
+            "exclude": true
+          },
+          {
+            "/": "/games/*",
+            "exclude": true
+          },
+          {
             "/": "*"
           }
         ]
