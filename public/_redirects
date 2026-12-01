@@ -5,4 +5,6 @@
 /silblings_romance_2/ /silblings_romance_2.html 200
 /boong-vilage /boong-vilage.html 200
 /boong-vilage/ /boong-vilage.html 200
+/games /games.html 200
+/games/* /games.html 200
 /*    /index.html   200

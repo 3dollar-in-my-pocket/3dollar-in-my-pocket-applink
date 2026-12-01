@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["X975A2HM62.com.macgongmon.-dollar-in-my-pocket-debug"],
+        "appIDs": ["X975A2HM62.com.macgongmon.-dollar-in-my-pocket"],
         "components": [
           {
             "/": "/event/2026-good-promotion",
@@ -18,6 +18,30 @@
           },
           {
             "/": "/silblings_romance_2/",
+            "exclude": true
+          },
+          {
+            "/": "/boong-vilage",
+            "exclude": true
+          },
+          {
+            "/": "/boong-vilage/",
+            "exclude": true
+          },
+          {
+            "/": "/top-ranking",
+            "exclude": true
+          },
+          {
+            "/": "/top-rankings",
+            "exclude": true
+          },
+          {
+            "/": "/games",
+            "exclude": true
+          },
+          {
+            "/": "/games/*",
             "exclude": true
           },
           {

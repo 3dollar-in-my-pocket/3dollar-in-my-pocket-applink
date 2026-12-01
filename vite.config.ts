@@ -1,7 +1,10 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode }) => {
+  const { VITE_APP_SCHEME, VITE_GAMES_URL } = loadEnv(mode, '.', 'VITE_');
+
+  return {
   plugins: [react(), {
     name: 'boong-village-open-graph',
     enforce: 'post',
@@ -22,6 +25,24 @@ export default defineConfig(({ mode }) => ({
           .replace('<meta property="og:url" content="https://app.threedollars.co.kr/"/>', '<meta property="og:url" content="https://app.threedollars.co.kr/event/2026-good-promotion"/>')
           .replace('<meta property="og:image" content="/og_image.png"/>', '<meta property="og:image" content="https://app.threedollars.co.kr/events/2026-good-promotion/hero.png"/>\n    <meta property="og:image:alt" content="붕어빵 키링이 달린 하트 마스코트"/>')
           .replace('app-argument=dollars://home', `app-argument=${mode === 'production' ? 'dollars' : 'dollars-dev'}://home`),
+      });
+
+      if (!VITE_GAMES_URL) {
+        this.error('VITE_GAMES_URL is required to generate the games share page');
+      }
+
+      // /games/* 는 경로마다 og:url 이 달라 고정값을 둘 수 없으므로 og:url 은 제거한다.
+      this.emitFile({
+        type: 'asset',
+        fileName: 'games.html',
+        source: index.source
+          .replace('<title>가슴속3천원</title>', '<title>붕어빵 내기 | 가슴속 3천원</title>')
+          .replace('가슴속3천원 - 나와 가까운 푸드트럭과 길거리 음식', '누가 붕어빵 살지 게임으로 정해요')
+          .replace('<meta property="og:title" content="가슴속3천원"/>', '<meta property="og:title" content="붕어빵 내기 한 판?"/>')
+          .replace('<meta property="og:description" content="나와 가까운 푸드트럭과 길거리 음식"/>', '<meta property="og:description" content="누가 붕어빵 살지 게임으로 정해요"/>')
+          .replace('<meta property="og:url" content="https://app.threedollars.co.kr/"/>\n    ', '')
+          .replace('<meta property="og:image" content="/og_image.png"/>', `<meta property="og:image" content="${VITE_GAMES_URL}/og.png"/>\n    <meta property="og:image:width" content="1200"/>\n    <meta property="og:image:height" content="630"/>\n    <meta property="og:image:alt" content="붕어빵 내기 게임"/>`)
+          .replace('app-argument=dollars://home', `app-argument=${VITE_APP_SCHEME || 'dollars'}://browser?url=${encodeURIComponent(VITE_GAMES_URL)}`),
       });
 
       this.emitFile({
@@ -73,4 +94,5 @@ export default defineConfig(({ mode }) => ({
   server: {
     port: 3000,
   },
-}));
+  };
+});
