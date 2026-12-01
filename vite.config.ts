@@ -32,17 +32,35 @@ export default defineConfig(({ mode }) => {
       }
 
       // /games/* 는 경로마다 og:url 이 달라 고정값을 둘 수 없으므로 og:url 은 제거한다.
-      this.emitFile({
-        type: 'asset',
-        fileName: 'games.html',
-        source: index.source
-          .replace('<title>가슴속3천원</title>', '<title>붕어빵 내기 | 가슴속 3천원</title>')
-          .replace('가슴속3천원 - 나와 가까운 푸드트럭과 길거리 음식', '누가 붕어빵 살지 게임으로 정해요')
-          .replace('<meta property="og:title" content="가슴속3천원"/>', '<meta property="og:title" content="붕어빵 내기 한 판?"/>')
-          .replace('<meta property="og:description" content="나와 가까운 푸드트럭과 길거리 음식"/>', '<meta property="og:description" content="누가 붕어빵 살지 게임으로 정해요"/>')
-          .replace('<meta property="og:url" content="https://app.threedollars.co.kr/"/>\n    ', '')
-          .replace('<meta property="og:image" content="/og_image.png"/>', `<meta property="og:image" content="${VITE_GAMES_URL}/og.png"/>\n    <meta property="og:image:width" content="1200"/>\n    <meta property="og:image:height" content="630"/>\n    <meta property="og:image:alt" content="붕어빵 내기 게임"/>`)
-          .replace('app-argument=dollars://home', `app-argument=${VITE_APP_SCHEME || 'dollars'}://browser?url=${encodeURIComponent(VITE_GAMES_URL)}`),
+      const emitGamesPage = (fileName: string, page: { title: string; description: string; image: string; imageAlt: string; gamePath: string }) => {
+        this.emitFile({
+          type: 'asset',
+          fileName,
+          source: index.source
+            .replace('<title>가슴속3천원</title>', `<title>${page.title} | 가슴속 3천원</title>`)
+            .replace('가슴속3천원 - 나와 가까운 푸드트럭과 길거리 음식', page.description)
+            .replace('<meta property="og:title" content="가슴속3천원"/>', `<meta property="og:title" content="${page.title}"/>`)
+            .replace('<meta property="og:description" content="나와 가까운 푸드트럭과 길거리 음식"/>', `<meta property="og:description" content="${page.description}"/>`)
+            .replace('<meta property="og:url" content="https://app.threedollars.co.kr/"/>\n    ', '')
+            .replace('<meta property="og:image" content="/og_image.png"/>', `<meta property="og:image" content="${page.image}"/>\n    <meta property="og:image:width" content="1200"/>\n    <meta property="og:image:height" content="630"/>\n    <meta property="og:image:alt" content="${page.imageAlt}"/>`)
+            .replace('app-argument=dollars://home', `app-argument=${VITE_APP_SCHEME || 'dollars'}://browser?url=${encodeURIComponent(`${VITE_GAMES_URL}${page.gamePath}`)}`),
+        });
+      };
+
+      emitGamesPage('games.html', {
+        title: '오늘 붕어빵은 누가 살까?',
+        description: '사다리·복불복·폭탄 돌리기로 정해요. 링크 하나로 친구들과 바로 시작!',
+        image: `${VITE_GAMES_URL}/og.png`,
+        imageAlt: '붕어빵 내기 게임',
+        gamePath: '',
+      });
+
+      emitGamesPage('games-dalgona.html', {
+        title: '달고나 뽑기, 깨지지 않게!',
+        description: '원·별·트리·붕어빵 모양마다 이번 주 랭킹이 있어요. 내 기록으로 1등에 도전해 보세요!',
+        image: 'https://app.threedollars.co.kr/og-dalgona.png',
+        imageAlt: '트리 모양이 새겨진 달고나',
+        gamePath: '/c/dalgona',
       });
 
       this.emitFile({

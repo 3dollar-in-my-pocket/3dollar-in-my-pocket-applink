@@ -67,10 +67,10 @@ const CandyIcon = ({shape}: { shape?: DalgonaShape }) => (
 
 const friendsPage: GamePage = {
     pill: '친구랑 내기',
-    headline: ['누가 붕어빵 살지', '게임으로 정해요'],
-    description: '게임을 고르고 방을 만들어 친구들에게 링크를 보내 주세요. 각자 자기 폰으로 같이 해요.',
+    headline: ['오늘 붕어빵은', '누가 살까요?'],
+    description: '사다리·복불복·폭탄 돌리기 중 하나를 골라 방을 만들어 보세요. 링크만 보내면 친구들이 각자 자기 폰으로 바로 들어와요.',
     icon: <FishIcon/>,
-    cta: '게임하러 가기',
+    cta: '방 만들고 친구 부르기',
 };
 
 /** gamePath: `/games` 뒤의 경로 (예: `c/dalgona-circle`, `g`) */
@@ -82,10 +82,10 @@ export const getGamePage = (gamePath: string, search: string): GamePage => {
         if (!isDalgonaShape(shape)) {
             return {
                 pill: '달고나 뽑기',
-                headline: ['어떤 모양을', '뽑아 볼까요?'],
-                description: '원·별·트리·붕어빵 모양마다 따로 랭킹이 있어요. 붕어빵이 제일 어려워요. 매주 월요일에 랭킹이 새로 시작해요.',
-                icon: <CandyIcon/>,
-                cta: '도전하기',
+                headline: ['깨뜨리지 않고', '끝까지 뽑을 수 있을까요?'],
+                description: '',
+                icon: <CandyIcon shape="fish"/>,
+                cta: '달고나 뽑기 도전하기',
             };
         }
 
@@ -93,16 +93,17 @@ export const getGamePage = (gamePath: string, search: string): GamePage => {
         const params = new URLSearchParams(search);
         const challenger = params.get('from')?.trim();
         const score = Number(params.get('s'));
+        const challenged = Boolean(challenger) && Number.isFinite(score) && score > 0;
 
         return {
             pill: `달고나 ${label} 모양`,
             headline: ['결대로 조심조심', `${label} 모양을 뽑아 보세요`],
             description,
             icon: <CandyIcon shape={shape}/>,
-            banner: challenger && Number.isFinite(score) && score > 0
-                ? `${challenger} 님이 ${formatDalgonaScore(score)}점! 이겨 보세요`
-                : undefined,
-            cta: '도전하기',
+            banner: challenged
+                ? `${challenger} 님이 ${formatDalgonaScore(score)}점을 받았어요. 이 점수, 넘을 수 있을까요?`
+                : '이번 주 랭킹은 월요일에 새로 시작해요. 지금 기록을 남겨 보세요!',
+            cta: challenged ? '도전장 받고 뽑기' : `${label} 모양 도전하기`,
         };
     }
 
