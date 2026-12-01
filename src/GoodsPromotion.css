@@ -74,6 +74,10 @@ body:has(.goods-page) {
     gap: 12px;
 }
 
+.goods-info div + div {
+    margin-top: 8px;
+}
+
 .goods-info dt {
     color: #5a5a5a;
 }
