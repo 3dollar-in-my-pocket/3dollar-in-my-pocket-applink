@@ -102,6 +102,9 @@ const DynamicLink = () => {
                 </div>
             ) : (
             <div className="title">
+                {location.pathname === '/' && (
+                    <h1 className="title-line home-heading"><span className="highlight">가슴속 3천원</span></h1>
+                )}
                 <div className="title-line">
                     <span className="white">언제 어디서 </span><span className="highlight">붕어빵</span><span
                     className="white">을</span>
